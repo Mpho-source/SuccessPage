@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | Charcoal Africa</title>
+    <link rel="stylesheet" href="./ip.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="images/logo.jpeg" alt="Logo" />
+          <div class="logo-text">
+            <span class="brand-main">CHARCOAL</span
+            ><span class="brand-sub">AFRICA</span>
+          </div>
+        </div>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="shop.html" class="active">Shop</a>
+          <a href="#checkout">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+        <div class="menu-icon" id="menuIcon">&#9776;</div>
+      </div>
+    </header>
+
+    <section class="shop-page" style="padding-top: 120px">
+      <div class="section-header">
+        <h1>COLLECTIONS</h1>
+        <div class="line"></div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Drops</button>
+        <button class="filter-btn" data-filter="tops">Tops</button>
+        <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+        <button class="filter-btn" data-filter="sets">Full Sets</button>
+      </div>
+
+      <div class="products" id="productGrid">
+        <div class="product-card" data-category="sets">
+          <div class="img-container">
+            <img src="./images/Track.jpeg" alt="Mafia Tracksuit" />
+          </div>
+          <div class="product-info">
+            <span class="cat-tag">Full Set</span>
+            <h3>Mafia Tracksuit</h3>
+            <p>R800</p>
+            <button
+              class="add-to-cart-btn"
+              data-name="Mafia Tracksuit"
+              data-price="800"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        <div class="product-card" data-category="tops">
+          <div class="img-container">
+            <img
+              src="./images/WhatsApp Image 2025-12-26 at 15.43.58 (1).jpeg"
+              alt="Classic Tee"
+            />
+          </div>
+          <div class="product-info">
+            <span class="cat-tag">Tops</span>
+            <h3>Classic Tee</h3>
+            <p>R400</p>
+            <button
+              class="add-to-cart-btn"
+              data-name="Classic Tee"
+              data-price="400"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        <div class="product-card" data-category="bottoms">
+          <div class="img-container">
+            <img
+              src="./images/WhatsApp Image 2025-12-26 at 15.44.01.jpeg"
+              alt="Cargo Pants"
+            />
+          </div>
+          <div class="product-info">
+            <span class="cat-tag">Bottoms</span>
+            <h3>Cargo Pants</h3>
+            <p>R400</p>
+            <button
+              class="add-to-cart-btn"
+              data-name="Cargo Pants"
+              data-price="400"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="checkout">
+      <div class="section-header">
+        <h2>Your Order Details</h2>
+        <div class="line"></div>
+      </div>
+
+      <div id="cart-display" class="cart-box">
+        <p>Your cart is empty.</p>
+      </div>
+
+      <form
+        action="https://formspree.io/f/xlgekona"
+        method="POST"
+        class="order-form"
+        id="orderForm"
+      >
+        <input type="hidden" name="Order_Summary" id="hiddenCartInput" />
+        <input type="hidden" name="Total_Amount" id="hiddenTotalInput" />
+
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Full Name" required />
+        </div>
+        <div class="form-group">
+          <input
+            type="tel"
+            name="phone"
+            placeholder="WhatsApp Number"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <textarea
+            name="address"
+            placeholder="Delivery Address"
+            required
+          ></textarea>
+        </div>
+
+        <div
+          style="
+            background: #111;
+            padding: 15px;
+            border-left: 4px solid #f5c77a;
+            margin-bottom: 20px;
+          "
+        >
+          <p style="font-size: 0.85rem; color: #ccc">
+            <strong>PAYMENT:</strong> We will WhatsApp you within 24 hours to
+            arrange EFT/Cash payment after you submit.
+          </p>
+        </div>
+
+        <button type="submit" class="btn primary-btn" id="submitBtn" disabled>
+          Complete Order
+        </button>
+      </form>
+    </section>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
